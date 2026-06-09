@@ -1,0 +1,227 @@
+Using config:
+{
+  "seed": 42,
+  "device": "cuda",
+  "data_dir": "./data",
+  "output_dir": "/content/DeepLearning/outputs_tuning/rank_exp_05_small_batch",
+  "analysis_scope_label": "Rank tuning experiment E05_small_batch",
+  "analysis_scope_mode": "covered_area",
+  "base_train_csv": "./data/base_train.csv",
+  "base_infer_csv": "./data/base_infer.csv",
+  "correction_train_csv": "./data/correction_train.csv",
+  "correction_infer_csv": "./data/correction_infer.csv",
+  "final_actual_csv": "./data/final_actual.csv",
+  "mapping_csv": "./data/grid_place_mapping.csv",
+  "seoul_api_url": "",
+  "seoul_api_key": "",
+  "seoul_api_save_csv": "./outputs/realtime_api_snapshot.csv",
+  "grid_id_col": "grid_id",
+  "place_id_col": "place_id",
+  "time_col": "timestamp",
+  "base_target_col": "base_target",
+  "correction_target_col": "correction_target",
+  "final_actual_col": "final_actual",
+  "x_col_candidates": [
+    "x",
+    "coord_x",
+    "utm_x"
+  ],
+  "y_col_candidates": [
+    "y",
+    "coord_y",
+    "utm_y"
+  ],
+  "lon_col_candidates": [
+    "lon",
+    "lng",
+    "longitude"
+  ],
+  "lat_col_candidates": [
+    "lat",
+    "latitude"
+  ],
+  "base_features": [
+    "avg_flow",
+    "weekday_weekend_gap",
+    "hourly_concentration",
+    "card_sales_amount",
+    "card_sales_count",
+    "rainfall_mean",
+    "rainfall_impact",
+    "bus_subway_access",
+    "rent_level"
+  ],
+  "correction_features": [
+    "real_time_population",
+    "real_time_population_growth",
+    "traffic_congestion",
+    "transit_change",
+    "real_time_temp",
+    "real_time_rain",
+    "event_flag",
+    "holiday_flag"
+  ],
+  "seq_len": 4,
+  "batch_size": 64,
+  "epochs": 200,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 12,
+  "num_workers": 0,
+  "base_hidden_dims": [
+    256,
+    128,
+    64,
+    32
+  ],
+  "correction_hidden_dim": 128,
+  "correction_num_layers": 2,
+  "dropout": 0.2,
+  "alpha": 1.0,
+  "beta": 1.0,
+  "topk": 100
+}
+
+=== Train Base MLP ===
+Loaded: ./data/base_train.csv | shape=(337, 11)
+[Epoch 001] train_loss=10.86322 valid_loss=13.38015 lr=0.001000
+[Epoch 002] train_loss=10.46197 valid_loss=13.33906 lr=0.001000
+[Epoch 003] train_loss=10.44867 valid_loss=13.28934 lr=0.001000
+[Epoch 004] train_loss=10.40904 valid_loss=13.21667 lr=0.001000
+[Epoch 005] train_loss=10.22884 valid_loss=13.11492 lr=0.001000
+[Epoch 006] train_loss=10.10578 valid_loss=13.02750 lr=0.001000
+[Epoch 007] train_loss=10.10766 valid_loss=12.90959 lr=0.001000
+[Epoch 008] train_loss=10.30663 valid_loss=12.80523 lr=0.001000
+[Epoch 009] train_loss=9.96269 valid_loss=12.67242 lr=0.001000
+[Epoch 010] train_loss=9.95684 valid_loss=12.55946 lr=0.001000
+[Epoch 011] train_loss=9.46895 valid_loss=12.47413 lr=0.001000
+[Epoch 012] train_loss=9.73294 valid_loss=12.40702 lr=0.001000
+[Epoch 013] train_loss=9.38608 valid_loss=12.32294 lr=0.001000
+[Epoch 014] train_loss=10.57136 valid_loss=12.22426 lr=0.001000
+[Epoch 015] train_loss=9.81238 valid_loss=12.09504 lr=0.001000
+[Epoch 016] train_loss=9.69768 valid_loss=11.98231 lr=0.001000
+[Epoch 017] train_loss=9.30824 valid_loss=11.85678 lr=0.001000
+[Epoch 018] train_loss=9.09774 valid_loss=11.76193 lr=0.001000
+[Epoch 019] train_loss=9.74571 valid_loss=11.69049 lr=0.001000
+[Epoch 020] train_loss=8.70288 valid_loss=11.50810 lr=0.001000
+[Epoch 021] train_loss=8.91740 valid_loss=11.43651 lr=0.001000
+[Epoch 022] train_loss=8.79254 valid_loss=11.32343 lr=0.001000
+[Epoch 023] train_loss=8.61437 valid_loss=11.23645 lr=0.001000
+[Epoch 024] train_loss=8.38329 valid_loss=11.13459 lr=0.001000
+[Epoch 025] train_loss=8.19831 valid_loss=11.02943 lr=0.001000
+[Epoch 026] train_loss=8.30443 valid_loss=10.91309 lr=0.001000
+[Epoch 027] train_loss=8.23531 valid_loss=10.85038 lr=0.001000
+[Epoch 028] train_loss=8.00465 valid_loss=10.71298 lr=0.001000
+[Epoch 029] train_loss=7.66501 valid_loss=10.59546 lr=0.001000
+[Epoch 030] train_loss=7.47599 valid_loss=10.41815 lr=0.001000
+[Epoch 031] train_loss=7.52623 valid_loss=10.18776 lr=0.001000
+[Epoch 032] train_loss=7.73813 valid_loss=10.00650 lr=0.001000
+[Epoch 033] train_loss=7.42451 valid_loss=9.92840 lr=0.001000
+[Epoch 034] train_loss=7.22910 valid_loss=9.77310 lr=0.001000
+[Epoch 035] train_loss=7.08570 valid_loss=9.65480 lr=0.001000
+[Epoch 036] train_loss=6.83927 valid_loss=9.54558 lr=0.001000
+[Epoch 037] train_loss=6.89269 valid_loss=9.46781 lr=0.001000
+[Epoch 038] train_loss=7.19179 valid_loss=9.29655 lr=0.001000
+[Epoch 039] train_loss=6.44747 valid_loss=9.01756 lr=0.001000
+[Epoch 040] train_loss=6.24575 valid_loss=8.83446 lr=0.001000
+[Epoch 041] train_loss=6.26732 valid_loss=8.74863 lr=0.001000
+[Epoch 042] train_loss=5.91063 valid_loss=8.54805 lr=0.001000
+[Epoch 043] train_loss=5.67292 valid_loss=8.40757 lr=0.001000
+[Epoch 044] train_loss=5.62113 valid_loss=8.28979 lr=0.001000
+[Epoch 045] train_loss=5.32411 valid_loss=7.97598 lr=0.001000
+[Epoch 046] train_loss=5.52244 valid_loss=7.85705 lr=0.001000
+[Epoch 047] train_loss=5.27253 valid_loss=7.68734 lr=0.001000
+[Epoch 048] train_loss=4.95850 valid_loss=7.49805 lr=0.001000
+[Epoch 049] train_loss=4.86355 valid_loss=7.27296 lr=0.001000
+[Epoch 050] train_loss=4.67646 valid_loss=7.09870 lr=0.001000
+[Epoch 051] train_loss=4.49554 valid_loss=6.86720 lr=0.001000
+[Epoch 052] train_loss=4.38972 valid_loss=6.55716 lr=0.001000
+[Epoch 053] train_loss=4.60557 valid_loss=6.36052 lr=0.001000
+[Epoch 054] train_loss=4.17599 valid_loss=5.93552 lr=0.001000
+[Epoch 055] train_loss=3.71831 valid_loss=5.54072 lr=0.001000
+[Epoch 056] train_loss=3.60444 valid_loss=5.34827 lr=0.001000
+[Epoch 057] train_loss=4.41428 valid_loss=5.33365 lr=0.001000
+[Epoch 058] train_loss=3.01983 valid_loss=5.15432 lr=0.001000
+[Epoch 059] train_loss=3.60372 valid_loss=5.19455 lr=0.001000
+[Epoch 060] train_loss=3.06866 valid_loss=5.01305 lr=0.001000
+[Epoch 061] train_loss=2.71357 valid_loss=4.45354 lr=0.001000
+[Epoch 062] train_loss=2.68069 valid_loss=4.00986 lr=0.001000
+[Epoch 063] train_loss=2.45585 valid_loss=4.02571 lr=0.001000
+[Epoch 064] train_loss=2.51357 valid_loss=4.01346 lr=0.001000
+[Epoch 065] train_loss=2.09507 valid_loss=3.34863 lr=0.001000
+[Epoch 066] train_loss=2.20149 valid_loss=3.27998 lr=0.001000
+[Epoch 067] train_loss=1.92001 valid_loss=3.12013 lr=0.001000
+[Epoch 068] train_loss=1.85737 valid_loss=2.83059 lr=0.001000
+[Epoch 069] train_loss=1.92099 valid_loss=2.66264 lr=0.001000
+[Epoch 070] train_loss=1.54622 valid_loss=2.16817 lr=0.001000
+[Epoch 071] train_loss=1.77287 valid_loss=1.86352 lr=0.001000
+[Epoch 072] train_loss=1.83236 valid_loss=1.62267 lr=0.001000
+[Epoch 073] train_loss=1.31673 valid_loss=1.41861 lr=0.001000
+[Epoch 074] train_loss=1.32337 valid_loss=0.89797 lr=0.001000
+[Epoch 075] train_loss=1.21356 valid_loss=0.75598 lr=0.001000
+[Epoch 076] train_loss=1.57774 valid_loss=0.77224 lr=0.001000
+[Epoch 077] train_loss=1.52918 valid_loss=0.88431 lr=0.001000
+[Epoch 078] train_loss=1.40159 valid_loss=1.03527 lr=0.001000
+[Epoch 079] train_loss=1.31576 valid_loss=1.28202 lr=0.001000
+[Epoch 080] train_loss=1.26147 valid_loss=1.25049 lr=0.001000
+[Epoch 081] train_loss=1.31384 valid_loss=0.83893 lr=0.000500
+[Epoch 082] train_loss=1.46585 valid_loss=0.80058 lr=0.000500
+[Epoch 083] train_loss=1.08809 valid_loss=0.75095 lr=0.000500
+[Epoch 084] train_loss=1.31257 valid_loss=0.80046 lr=0.000500
+[Epoch 085] train_loss=1.21088 valid_loss=0.82475 lr=0.000500
+[Epoch 086] train_loss=1.32641 valid_loss=0.81740 lr=0.000500
+[Epoch 087] train_loss=1.17302 valid_loss=0.89513 lr=0.000500
+[Epoch 088] train_loss=1.32544 valid_loss=0.92218 lr=0.000500
+[Epoch 089] train_loss=1.15763 valid_loss=0.67750 lr=0.000500
+[Epoch 090] train_loss=1.29365 valid_loss=0.65036 lr=0.000500
+[Epoch 091] train_loss=1.37441 valid_loss=0.90979 lr=0.000500
+[Epoch 092] train_loss=1.20095 valid_loss=0.85191 lr=0.000500
+[Epoch 093] train_loss=1.09953 valid_loss=0.94788 lr=0.000500
+[Epoch 094] train_loss=1.02015 valid_loss=0.90011 lr=0.000500
+[Epoch 095] train_loss=1.28655 valid_loss=0.72187 lr=0.000500
+[Epoch 096] train_loss=1.34543 valid_loss=0.68563 lr=0.000250
+[Epoch 097] train_loss=1.02995 valid_loss=0.76412 lr=0.000250
+[Epoch 098] train_loss=1.15354 valid_loss=0.74377 lr=0.000250
+[Epoch 099] train_loss=1.09862 valid_loss=0.79534 lr=0.000250
+[Epoch 100] train_loss=1.22831 valid_loss=0.98383 lr=0.000250/content/DeepLearning/seoul_grid_vitality_pipeline.py:758: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  return pd.concat([score_summary, time_summary], ignore_index=True)
+
+[Epoch 101] train_loss=1.93339 valid_loss=1.56697 lr=0.000250
+[Epoch 102] train_loss=1.43855 valid_loss=1.37793 lr=0.000125
+Early stopping triggered.
+Best model saved -> /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/base_mlp_best.pt
+Base Model Metrics: {'rmse': 1.6117314244343806, 'mae': 0.9058865904808044, 'r2': 0.9301663041114807, 'spearman': 0.9937015688819328}
+
+=== Train Correction LSTM ===
+Loaded: ./data/correction_train.csv | shape=(500, 11)
+[Epoch 001] train_loss=1.03775 valid_loss=0.49152 lr=0.001000
+[Epoch 002] train_loss=1.03650 valid_loss=0.49500 lr=0.001000
+[Epoch 003] train_loss=1.03369 valid_loss=0.50005 lr=0.001000
+[Epoch 004] train_loss=1.02612 valid_loss=0.50311 lr=0.001000
+[Epoch 005] train_loss=1.03750 valid_loss=0.50548 lr=0.001000
+[Epoch 006] train_loss=1.02737 valid_loss=0.50735 lr=0.001000
+[Epoch 007] train_loss=1.03554 valid_loss=0.50931 lr=0.000500
+[Epoch 008] train_loss=1.03423 valid_loss=0.51049 lr=0.000500
+[Epoch 009] train_loss=1.03327 valid_loss=0.51159 lr=0.000500
+[Epoch 010] train_loss=1.03334 valid_loss=0.51238 lr=0.000500
+[Epoch 011] train_loss=1.03638 valid_loss=0.51358 lr=0.000500
+[Epoch 012] train_loss=1.02957 valid_loss=0.51556 lr=0.000500
+[Epoch 013] train_loss=1.03012 valid_loss=0.51785 lr=0.000250
+Early stopping triggered.
+Best model saved -> /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/correction_lstm_best.pt
+Correction Model Metrics: {'rmse': 1.0111246021358156, 'mae': 0.8972699046134949, 'r2': -3.6680126190185547, 'spearman': 1.0}
+Loaded: ./data/base_infer.csv | shape=(337, 12)
+Loaded: ./data/correction_infer.csv | shape=(500, 10)
+Final Metrics: {'rmse': 3.110622115474094, 'mae': 2.134640970182513, 'r2': 0.684037639691945, 'spearman': 0.965034965034965, 'precision_at_100': 0.75}
+
+=== Saved Outputs ===
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/base_mlp_best.pt
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/correction_lstm_best.pt
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/base_valid_predictions.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/correction_valid_predictions.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/base_scores.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/correction_scores.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/final_scores.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/scenario_summary.csv
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/metrics_summary.json
+- /content/DeepLearning/outputs_tuning/rank_exp_05_small_batch/final_score_heatmap.png

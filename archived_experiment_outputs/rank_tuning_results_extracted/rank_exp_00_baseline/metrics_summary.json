@@ -1,0 +1,29 @@
+{
+  "analysis_scope": {
+    "label": "Rank tuning experiment E00_baseline",
+    "mode": "covered_area"
+  },
+  "base_metrics": {
+    "rmse": 10.137861959860546,
+    "mae": 7.8192057609558105,
+    "r2": -1.762946605682373,
+    "spearman": -0.42909493453448866
+  },
+  "correction_metrics": {
+    "rmse": 0.811715480882305,
+    "mae": 0.6576709151268005,
+    "r2": -2.008363723754883,
+    "spearman": 0.5
+  },
+  "artifacts": {
+    "final_scores_csv": "/content/DeepLearning/outputs_tuning/rank_exp_00_baseline/final_scores.csv",
+    "heatmap_png": "/content/DeepLearning/outputs_tuning/rank_exp_00_baseline/final_score_heatmap.png"
+  },
+  "final_metrics": {
+    "rmse": 15.868600885948537,
+    "mae": 14.999855695517953,
+    "r2": -7.2227694415931385,
+    "spearman": 0.44055944055944063,
+    "precision_at_100": 0.75
+  }
+}
